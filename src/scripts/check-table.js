@@ -1,4 +1,4 @@
-import {sql} from './db.js'
+import {sql} from '../database/db.js'
 
 sql`
   SELECT table_schema, column_name, data_type 

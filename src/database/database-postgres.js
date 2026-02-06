@@ -3,8 +3,6 @@ import {sql} from './db.js'
 
 export class DatabasePostgres { 
 
-    #videos = new Map();
-
     async list(search){
         let videos
 
@@ -21,18 +19,35 @@ export class DatabasePostgres {
         const videoId = randomUUID()
         const {title, description, duration} = video
         
-        console.log('Inserting:', {videoId, title, description, duration})
-
         await sql`insert into videos(id, title, description, duration) VALUES (${videoId}, ${title}, ${description}, ${duration})`
+
+        return {
+            id: videoId,
+            title,
+            description,
+            duration,
+        }
     }
 
     async update(id, video){
         const {title, description, duration} = video
 
-        await sql`update videos set title = ${title}, description = ${description}, duration = ${duration} WHERE id = ${id}`
+        const result = await sql`update videos set title = ${title}, description = ${description}, duration = ${duration} WHERE id = ${id} RETURNING *`
+        
+        if (result.length === 0) {
+            return null
+        }
+        
+        return result[0]
     }
 
     async delete(id){
-        await sql`delete from videos where id = ${id}`
+        const result = await sql`delete from videos where id = ${id}`
+
+        if (result.count === 0) {
+            return false
+        }
+
+        return true
     }
 }

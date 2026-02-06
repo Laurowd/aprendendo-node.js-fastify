@@ -2,8 +2,8 @@ POST http://localhost:3333/videos
 Content-Type: application/json
 
 {
-    "title": "Video 01",
-    "description": "Esse é o primeiro vídeo",
+    "title": "Video",
+    "description": "Esse é um vídeo",
     "duration": 180
 }
 
@@ -13,15 +13,15 @@ GET http://localhost:3333/videos
 
 ###
 
-PUT http://localhost:3333/videos/a5cd082e-b458-445f-a5ad-0117bfa7a2cc
+PUT http://localhost:3333/videos/5c71b027-dc16-4449-b76d-3fa493b8459a
 Content-Type: application/json
 
 {
-    "title": "Video 02",
-    "description": "Esse é o primeiro vídeo",
+    "title": "Video 05",
+    "description": "Esse é o segundo vídeo",
     "duration": 180
 }
 
 ### 
 
-DELETE http://localhost:3333/videos/a5cd082e-b458-445f-a5ad-0117bfa7a2cc
+DELETE http://localhost:3333/videos/5c71b027-dc16-4449-b76d-3fa493b8459a

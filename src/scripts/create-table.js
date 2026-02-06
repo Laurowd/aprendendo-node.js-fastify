@@ -1,4 +1,4 @@
-import {sql} from './db.js'
+import {sql} from '../database/db.js'
 
 sql`DROP TABLE IF EXISTS videos`.then(() => {
   console.log('Tabela apagada')
