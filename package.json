@@ -1,16 +1,21 @@
 {
-  "name": "node",
+  "name": "node-fastify-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "API REST simples para gerenciamento de videos com Node.js, Fastify e PostgreSQL.",
   "main": "src/server.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "echo \"No automated tests configured yet\"",
     "dev": "node --watch src/server.js",
     "start": "node src/server.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "nodejs",
+    "fastify",
+    "postgresql",
+    "rest-api"
+  ],
+  "author": "Lauro",
   "license": "ISC",
   "dependencies": {
     "ajv-errors": "^3.0.0",
